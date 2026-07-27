@@ -218,9 +218,10 @@ export const SHOWCASE_PRODUCTS = [
     description: "Engineered for 12+ hour comfort with 4D adjustable armrests, lumbar pneumatic support, and silent rollerblade wheels.",
     dimensions: "28\" W x 28\" D x 48-52\" H",
     material: "Genuine Nappa Leather & Aluminum Base",
-    image: "https://images.unsplash.com/photo-1580481072645-022f9a6d83d0?q=80&w=1200&auto=format&fit=crop",
+    image: "https://images.unsplash.com/photo-1505797149-43b0069ec26b?q=80&w=1200&auto=format&fit=crop",
     gallery: [
-      "https://images.unsplash.com/photo-1580481072645-022f9a6d83d0?q=80&w=1200&auto=format&fit=crop"
+      "https://images.unsplash.com/photo-1505797149-43b0069ec26b?q=80&w=1200&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop"
     ]
   }
 ];

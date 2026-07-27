@@ -126,22 +126,13 @@ export default function FurnitureShowcase({ activeCategoryFilter, onFilterChange
                       </span>
                     </div>
 
-                    <div className="flex gap-2">
+                    <div className="w-full">
                       <button
                         onClick={() => setSelectedProduct(product)}
-                        className="px-4 py-2 rounded-full border border-[#C89B5C]/30 text-xs font-btn text-[#C89B5C] hover:bg-[#C89B5C]/10 transition-colors"
+                        className="w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#C89B5C] via-[#D8AD6E] to-[#C89B5C] text-[#0B0B0B] font-btn font-bold text-xs uppercase tracking-wider hover:shadow-[0_0_20px_rgba(200,155,92,0.4)] transition-all duration-300"
                       >
-                        Details
+                        View Details
                       </button>
-                      <a
-                        href={`https://wa.me/${COMPANY_INFO.whatsappPhone}?text=${encodeURIComponent(`Hi V Interior Gallery, I want to inquire about "${product.title}" (${product.price}).`)}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="p-2 rounded-full bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-colors"
-                        aria-label="WhatsApp Inquiry"
-                      >
-                        <FaWhatsapp className="text-base" />
-                      </a>
                     </div>
                   </div>
                 </div>

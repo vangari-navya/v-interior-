@@ -100,18 +100,6 @@ export default function Hero({ onExploreClick, onVisitClick }) {
               <FaMapMarkerAlt className="text-[#C89B5C] group-hover:scale-110 transition-transform" />
               <span>VISIT KOMPALLY SHOWROOM</span>
             </button>
-
-            {/* Direct WhatsApp Instant Inquiry */}
-            <a
-              href={`https://wa.me/${COMPANY_INFO.whatsappPhone}?text=${encodeURIComponent('Hello V Interior Gallery! I am interested in exploring furniture collections for my home in Hyderabad.')}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-cursor="CHAT"
-              className="p-4 rounded-full border border-[#25D366]/40 bg-[#25D366]/10 text-[#25D366] hover:bg-[#25D366] hover:text-white transition-all duration-300 flex items-center justify-center"
-              aria-label="WhatsApp Inquiry"
-            >
-              <FaWhatsapp className="text-xl" />
-            </a>
           </motion.div>
 
           {/* Quick Assurance Badges */}
