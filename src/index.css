@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400;1,600&display=swap');
+@import "tailwindcss";
+
+
+:root {
+  --bg-dark: #0B0B0B;
+  --primary-gold: #C89B5C;
+  --secondary-light: #F8F8F8;
+  --accent-amber: #8B5E3C;
+  --text-main: #FFFFFF;
+  --text-muted: #A1A1A1;
+  --gold-glow: rgba(200, 155, 92, 0.35);
+  --gold-border: rgba(200, 155, 92, 0.25);
+  --glass-bg: rgba(20, 20, 20, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  selection-background-color: #C89B5C;
+  selection-color: #0B0B0B;
+}
+
+::selection {
+  background-color: #C89B5C;
+  color: #0B0B0B;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0B0B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border-radius: 4px;
+  border: 1px solid rgba(200, 155, 92, 0.3);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C89B5C;
+}
+
+/* Custom Font Utilities */
+.font-serif-luxury {
+  font-family: 'Playfair Display', serif;
+}
+
+.font-sans-body {
+  font-family: 'Inter', sans-serif;
+}
+
+.font-btn {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Glassmorphism utility */
+.glass-panel {
+  background: rgba(18, 18, 18, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 155, 92, 0.15);
+}
+
+.glass-card {
+  background: rgba(25, 25, 25, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.glass-card-gold {
+  background: linear-gradient(135deg, rgba(200, 155, 92, 0.08) 0%, rgba(15, 15, 15, 0.8) 100%);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(200, 155, 92, 0.25);
+}
+
+/* Gold Gradient Text */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #FFF0D4 0%, #C89B5C 50%, #8B5E3C 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gold-light {
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2C498 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Shimmer animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(200,155,92,0.2) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+/* Float animation */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+/* Pulse Glow */
+@keyframes goldPulse {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(200, 155, 92, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(200, 155, 92, 0.5);
+  }
+}
+
+.glow-gold {
+  animation: goldPulse 4s infinite;
+}
+
+/* Custom Cursor Hide Default when active */
+.custom-cursor-active,
+.custom-cursor-active * {
+  cursor: none !important;
+}
+
+/* Marquee keyframes */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
