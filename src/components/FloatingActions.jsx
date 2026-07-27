@@ -22,8 +22,8 @@ export default function FloatingActions() {
 
   return (
     <>
-      {/* Fixed Bottom-Right Action Cluster */}
-      <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3 pointer-events-auto">
+      {/* Fixed Bottom-Right Action Cluster - Desktop Floating, Mobile Above Bottom Bar */}
+      <div className="floating-action-cluster fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
         
         {/* Back to top button */}
         <AnimatePresence>
@@ -42,22 +42,22 @@ export default function FloatingActions() {
           )}
         </AnimatePresence>
 
-        {/* Floating WhatsApp Action Button */}
+        {/* Floating WhatsApp Action Button (Hidden on Mobile as Mobile has dedicated bottom bar) */}
         <a
           href={`https://wa.me/${COMPANY_INFO.whatsappPhone}?text=${encodeURIComponent(whatsappMsg)}`}
           target="_blank"
           rel="noopener noreferrer"
           data-cursor="WHATSAPP"
-          className="group relative flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] text-white font-btn font-bold text-xs shadow-[0_0_30px_rgba(37,211,102,0.4)] hover:shadow-[0_0_40px_rgba(37,211,102,0.8)] hover:scale-105 transition-all duration-300"
+          className="hidden sm:flex group relative items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] text-white font-btn font-bold text-xs shadow-[0_0_30px_rgba(37,211,102,0.4)] hover:shadow-[0_0_40px_rgba(37,211,102,0.8)] hover:scale-105 transition-all duration-300"
         >
           <FaWhatsapp className="text-xl animate-pulse" />
-          <span className="hidden sm:inline font-semibold">WhatsApp Inquiry</span>
+          <span className="font-semibold">WhatsApp Inquiry</span>
           <span className="w-2.5 h-2.5 rounded-full bg-white animate-ping absolute top-1 right-1" />
         </a>
       </div>
 
       {/* Mobile Bottom Fixed Bar for Instant Calls */}
-      <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0B0B0B]/95 backdrop-blur-xl border-t border-[#C89B5C]/30 p-2 flex items-center gap-2">
+      <div className="floating-action-cluster sm:hidden fixed bottom-0 left-0 right-0 z-30 bg-[#0B0B0B]/95 backdrop-blur-xl border-t border-[#C89B5C]/30 p-2.5 flex items-center gap-2">
         <a
           href={`tel:${COMPANY_INFO.phone}`}
           className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#C89B5C] to-[#E2C498] text-[#0B0B0B] font-btn font-bold text-xs uppercase flex items-center justify-center gap-2 shadow-lg"

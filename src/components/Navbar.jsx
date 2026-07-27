@@ -19,6 +19,20 @@ export default function Navbar({ activeSection, onNavigate }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.documentElement.classList.add('mobile-menu-open');
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.documentElement.classList.remove('mobile-menu-open');
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.documentElement.classList.remove('mobile-menu-open');
+      document.body.style.overflow = 'unset';
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { id: 'hero', label: 'Home', telugu: 'హోమ్' },
     { id: 'categories', label: 'Categories', telugu: 'వర్గాలు' },
@@ -169,38 +183,63 @@ export default function Navbar({ activeSection, onNavigate }) {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-40 lg:hidden bg-black/80 backdrop-blur-2xl flex flex-col pt-24 px-6 pb-8"
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+            transition={{ type: 'spring', damping: 25, stiffness: 200 }}
+            className="fixed inset-0 z-[100] lg:hidden bg-[#0B0B0B] flex flex-col p-5 overflow-hidden"
           >
-            {/* Header Telugu Welcome */}
-            <div className="mb-6 p-4 rounded-xl border border-[#C89B5C]/20 bg-[#161616]">
-              <p className="text-[#C89B5C] font-serif-luxury text-sm font-medium">వి ఇంటీరియర్ గ్యాలరీ - కొంపల్లి</p>
-              <p className="text-xs text-gray-400 font-sans-body mt-1">
+            {/* Mobile Drawer Top Header with Brand & Prominent Close (X) Button */}
+            <div className="flex items-center justify-between pb-4 border-b border-[#C89B5C]/25 flex-shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="w-9 h-9 rounded-full border border-[#C89B5C]/50 flex items-center justify-center bg-[#1C1712] text-[#C89B5C] font-serif-luxury font-bold text-base shadow-[0_0_12px_rgba(200,155,92,0.2)]">
+                  V
+                </div>
+                <div className="flex flex-col">
+                  <span className="font-serif-luxury font-bold text-sm tracking-wide text-white">
+                    V INTERIOR <span className="text-[#C89B5C]">GALLERY</span>
+                  </span>
+                  <span className="text-[10px] text-[#C89B5C] font-serif-luxury">వి ఇంటీరియర్ గ్యాలరీ</span>
+                </div>
+              </div>
+
+              {/* Explicit Mobile Menu Close Button (X) */}
+              <button
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-10 h-10 rounded-full bg-[#1C1712] border border-[#C89B5C]/50 text-[#C89B5C] hover:bg-[#C89B5C] hover:text-black flex items-center justify-center transition-all shadow-[0_0_15px_rgba(200,155,92,0.2)] active:scale-95"
+                aria-label="Close menu"
+              >
+                <FaTimes className="text-lg" />
+              </button>
+            </div>
+
+            {/* Header Telugu Welcome Location */}
+            <div className="my-3 p-3 rounded-xl border border-[#C89B5C]/20 bg-[#141414] flex-shrink-0">
+              <p className="text-[#C89B5C] font-serif-luxury text-xs font-semibold">వి ఇంటీరియర్ గ్యాలరీ - కొంపల్లి</p>
+              <p className="text-[11px] text-gray-400 font-sans-body mt-0.5">
                 Opposite Shree Convention, Ruby Block, Kompally, Hyderabad
               </p>
             </div>
 
-            {/* Mobile Nav Links list */}
-            <div className="flex flex-col gap-2 overflow-y-auto max-h-[55vh] pr-2">
+            {/* Mobile Nav Links list with independent smooth scrolling */}
+            <div className="flex-1 overflow-y-auto space-y-2 py-1 pr-1 my-1">
               {navLinks.map((link) => (
                 <button
                   key={link.id}
                   onClick={() => handleNavClick(link.id)}
-                  className="flex items-center justify-between p-3 rounded-lg text-left border border-white/5 hover:border-[#C89B5C]/30 hover:bg-[#C89B5C]/10 transition-all"
+                  className="w-full flex items-center justify-between p-3.5 rounded-xl text-left border border-white/5 bg-[#141414] hover:border-[#C89B5C]/40 hover:bg-[#C89B5C]/10 transition-all active:scale-[0.99]"
                 >
-                  <span className="text-base font-btn font-medium text-white">{link.label}</span>
+                  <span className="text-sm font-btn font-semibold text-white">{link.label}</span>
                   <span className="text-xs text-[#C89B5C] font-serif-luxury">{link.telugu}</span>
                 </button>
               ))}
             </div>
 
             {/* Mobile Bottom Contact CTAs */}
-            <div className="mt-auto pt-6 border-t border-white/10 flex flex-col gap-3">
+            <div className="flex-shrink-0 pt-4 border-t border-white/10 space-y-2.5">
               <a
                 href={`tel:${COMPANY_INFO.phone}`}
-                className="flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-r from-[#C89B5C] to-[#8B5E3C] text-black font-btn font-bold rounded-xl text-sm shadow-lg"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-gradient-to-r from-[#C89B5C] via-[#D8AD6E] to-[#C89B5C] text-[#0B0B0B] font-btn font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg"
               >
                 <FaPhoneAlt />
                 <span>Call 08008886000 Now</span>
@@ -209,9 +248,9 @@ export default function Navbar({ activeSection, onNavigate }) {
                 href={`https://wa.me/${COMPANY_INFO.whatsappPhone}?text=${encodeURIComponent('Hello V Interior Gallery, I want to inquire about furniture collections.')}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 py-3 px-4 bg-[#25D366] text-white font-btn font-bold rounded-xl text-sm shadow-lg"
+                className="w-full flex items-center justify-center gap-2 py-3.5 px-4 bg-[#25D366] text-white font-btn font-bold rounded-xl text-xs uppercase tracking-wider shadow-lg"
               >
-                <FaWhatsapp className="text-lg" />
+                <FaWhatsapp className="text-base" />
                 <span>WhatsApp Inquiry</span>
               </a>
             </div>

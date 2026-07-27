@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Component } from 'react';
 import Lenis from 'lenis';
 
 import CustomCursor from './components/CustomCursor';
@@ -20,29 +20,62 @@ import ContactSection from './components/ContactSection';
 import FloatingActions from './components/FloatingActions';
 import Footer from './components/Footer';
 
+// React Error Boundary Class to catch component errors safely
+class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+
+  componentDidCatch(error, errorInfo) {
+    console.warn("Caught component error:", error, errorInfo);
+  }
+
+  render() {
+    if (this.state.hasError) {
+      return this.props.fallback || null;
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [loading, setLoading] = useState(true);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState('All');
   const [activeSection, setActiveSection] = useState('hero');
 
-  // Initialize Lenis Smooth Scroll
+  // Safe Lenis Smooth Scroll initialization
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 2
-    });
+    let lenis = null;
+    let rafId = null;
 
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+    try {
+      lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+        touchMultiplier: 2
+      });
+
+      function raf(time) {
+        if (lenis) {
+          lenis.raf(time);
+          rafId = requestAnimationFrame(raf);
+        }
+      }
+
+      rafId = requestAnimationFrame(raf);
+    } catch (e) {
+      console.warn("Lenis smooth scroll fallback:", e);
     }
 
-    requestAnimationFrame(raf);
-
     return () => {
-      lenis.destroy();
+      if (rafId) cancelAnimationFrame(rafId);
+      if (lenis) lenis.destroy();
     };
   }, []);
 
@@ -65,7 +98,7 @@ export default function App() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
@@ -96,7 +129,9 @@ export default function App() {
       <PageLoader onFinish={() => setLoading(false)} />
 
       {/* 2. Custom Luxury Mouse Cursor */}
-      <CustomCursor />
+      <ErrorBoundary>
+        <CustomCursor />
+      </ErrorBoundary>
 
       {/* 3. Sticky Glassmorphism Header Navbar */}
       <Navbar
@@ -104,13 +139,15 @@ export default function App() {
         onNavigate={scrollToSection}
       />
 
-      {/* 4. Main Page Structure */}
+      {/* 4. Main Page Sections */}
       <main>
-        {/* Hero Section with Three.js 3D Background */}
-        <Hero
-          onExploreClick={() => scrollToSection('categories')}
-          onVisitClick={() => scrollToSection('showroom')}
-        />
+        {/* Hero Section */}
+        <ErrorBoundary>
+          <Hero
+            onExploreClick={() => scrollToSection('categories')}
+            onVisitClick={() => scrollToSection('showroom')}
+          />
+        </ErrorBoundary>
 
         {/* Marquee of Luxury Hardware & Wood Partners */}
         <BrandPartnersMarquee />
@@ -156,10 +193,8 @@ export default function App() {
         <ContactSection />
       </main>
 
-      {/* 5. Floating WhatsApp & Sticky Phone Call Actions */}
+      {/* 5. Floating Actions & Footer */}
       <FloatingActions />
-
-      {/* 6. Footer */}
       <Footer onNavigate={scrollToSection} />
     </div>
   );
